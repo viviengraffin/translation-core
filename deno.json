@@ -21,8 +21,6 @@
   "publish": {
     "include": [
       "src",
-      "package.json",
-      "tsconfig.json",
       "deno.json",
       "LICENSE",
       "README.md"
