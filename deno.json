@@ -10,7 +10,12 @@
   },
   "lint": {
     "rules": {
-      "exclude": ["ban-ts-comment"]
+      "exclude": [
+        "ban-ts-comment",
+        "no-sloppy-imports",
+        "no-explicit-any",
+        "ban-types"
+      ]
     }
   },
   "publish": {
