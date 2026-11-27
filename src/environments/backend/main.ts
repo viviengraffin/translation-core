@@ -4,6 +4,6 @@
  * The locales is detected with LANG environment variable.
  */
 
-export * from "@/base.ts";
+export * from "@/base";
 
-export { Environment } from "@/environments/backend/environment.ts";
+export { Environment } from "@/environments/backend/environment";

@@ -1,7 +1,7 @@
-import { memoize } from "@/common/memoize.ts";
-import { IntlDateTimeFacade } from "@/common/intl/date.ts";
-import { IntlNumberFacade } from "@/common/intl/number.ts";
-import { IntlPluralFacade } from "@/common/intl/plural.ts";
+import { memoize } from "@/common/memoize";
+import { IntlDateTimeFacade } from "@/common/intl/date";
+import { IntlNumberFacade } from "@/common/intl/number";
+import { IntlPluralFacade } from "@/common/intl/plural";
 
 /**
  * Provides a unified interface for locale-aware internationalization
@@ -77,10 +77,7 @@ export default class IntlFacade {
    * // "in 3 hours"
    * ```
    */
-  relative(
-    value: number,
-    unit: Intl.RelativeTimeFormatUnit,
-  ): string {
+  relative(value: number, unit: Intl.RelativeTimeFormatUnit): string {
     return this.relativeTime.format(value, unit);
   }
 

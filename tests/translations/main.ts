@@ -1,6 +1,6 @@
-import type { TranslationObjectByLocale } from "@viviengraffin/translation-core";
+import type { TranslationObjectByLocale } from "@/main";
 
 export default {
-  fr: async () => (await import("./fr.ts")).default,
-  en: async () => (await import("./en.ts")).default,
+  fr: async () => (await import("./fr")).default,
+  en: async () => (await import("./en")).default,
 } satisfies TranslationObjectByLocale<string>;

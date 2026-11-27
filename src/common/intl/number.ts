@@ -1,4 +1,4 @@
-import { memoize } from "@/common/memoize.ts";
+import { memoize } from "@/common/memoize";
 
 /**
  * Provides locale-aware number formatting.

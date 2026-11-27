@@ -1,6 +1,6 @@
-import type { TranslationObjectByLocale } from "@/base.ts";
+import type { TranslationObjectByLocale } from "@/base";
 
 export default {
-  fr: async () => (await import("./fr.ts")).default,
-  en: async () => (await import("./en.ts")).default,
+  fr: async () => (await import("./fr")).default,
+  en: async () => (await import("./en")).default,
 } satisfies TranslationObjectByLocale<string>;

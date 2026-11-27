@@ -1,4 +1,4 @@
-import IntlFacade from "@/common/intl/facade.ts";
+import IntlFacade from "@/common/intl/facade";
 
 const map: Map<string, IntlFacade> = new Map();
 

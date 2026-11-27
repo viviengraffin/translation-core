@@ -1,12 +1,12 @@
-import type TranslationBuilder from "@/common/builder.ts";
-import { DEFAULT_SEPARATOR } from "@/common/const.ts";
+import type TranslationBuilder from "@/common/builder";
+import { DEFAULT_SEPARATOR } from "@/common/const";
 import type {
   GetKeyDatas,
   SafeTranslateReturns,
   Translation,
   TranslationObject,
   TranslationObjectByLocale,
-} from "@/common/types.ts";
+} from "@/common/types";
 
 /**
  * Base class for translation implementations.
@@ -55,10 +55,7 @@ export abstract class TranslationBase<ReturnType> {
    *
    * @throws {Error} If no translation can be found for the given key.
    */
-  translate(
-    key: string,
-    datas?: Record<string, unknown>,
-  ): ReturnType {
+  translate(key: string, datas?: Record<string, unknown>): ReturnType {
     for (const translationObject of this.locales) {
       const translation = this.searchInTranslationObject(
         translationObject,

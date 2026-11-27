@@ -1,5 +1,5 @@
-import { memoize } from "@/common/memoize.ts";
-import type { PluralVariants } from "@/common/types.ts";
+import { memoize } from "@/common/memoize";
+import type { PluralVariants } from "@/common/types";
 
 /**
  * Provides locale-aware pluralization.

@@ -1,7 +1,7 @@
-import type TranslationNamespaces from "@/common/namespaces.ts";
-import type { TranslationBase } from "@/common/translationClass.ts";
-import type { Environment } from "@/common/environment.ts";
-import type { ENVIRONMENT_IDENTIFIER } from "@/common/const.ts";
+import type TranslationNamespaces from "@/common/namespaces";
+import type { TranslationBase } from "@/common/translationClass";
+import type { Environment } from "@/common/environment";
+import type { ENVIRONMENT_IDENTIFIER } from "@/common/const";
 
 /**
  * Maps each locale to a function that loads its translation object.
@@ -110,9 +110,9 @@ export type GetTranslationsLocalesOptions = {
  * };
  * ```
  */
-export type PluralVariants<T> =
-  & Partial<Record<Exclude<Intl.LDMLPluralRule, "other">, T>>
-  & { other: T };
+export type PluralVariants<T> = Partial<
+  Record<Exclude<Intl.LDMLPluralRule, "other">, T>
+> & { other: T };
 
 /**
  * Represents a supported translation container.
@@ -123,22 +123,23 @@ export type PluralVariants<T> =
  * @typeParam T - Type of the translated value.
  */
 export type TranslationContainer<T> =
-  | TranslationObjectByLocale<T>
-  | TranslationNamespaces<T>;
+  TranslationObjectByLocale<T> | TranslationNamespaces<T>;
 
 export type GetKeyDatas = {
   key: string;
   parts: string[];
 };
 
-export type SafeTranslateReturns<T> = {
-  success: true;
-  result: T;
-} | {
-  success: false;
-  error: unknown;
-  key: string;
-};
+export type SafeTranslateReturns<T> =
+  | {
+      success: true;
+      result: T;
+    }
+  | {
+      success: false;
+      error: unknown;
+      key: string;
+    };
 
 export type GetTranslationObjectByLocalesLocales = {
   locales: string[];
@@ -149,20 +150,16 @@ export type GetTranslationObjectByLocalesReturns<T> = TranslationObject<T>[];
 
 export type Constructor<T> = { new (...args: any[]): T };
 
-export type TranslationReturnType<T> = T extends
-  TranslationBase<infer ReturnType> ? ReturnType : never;
+export type TranslationReturnType<T> =
+  T extends TranslationBase<infer ReturnType> ? ReturnType : never;
 
 export type LocaleFormat = "dash" | "underscore";
 
 export type EnvironmentConstructor<E extends Environment = Environment> =
-  ConstructorWithIdentifier<
-    typeof ENVIRONMENT_IDENTIFIER,
-    E
-  >;
+  ConstructorWithIdentifier<typeof ENVIRONMENT_IDENTIFIER, E>;
 
 export type EnvironmentArgument<E extends Environment = Environment> =
-  | EnvironmentConstructor<E>
-  | (() => E);
+  EnvironmentConstructor<E> | (() => E);
 
 export type ConstructorWithIdentifier<T extends symbol, C> = {
   readonly constructorOf: T;
@@ -177,8 +174,7 @@ export type BuildTranslaterOptions<T> = {
   localeFormat?: LocaleFormat;
   environment: EnvironmentArgument;
   onLocaleChange?:
-    | ((locale?: string) => void)
-    | ((locale?: string) => Promise<void>);
+    ((locale?: string) => void) | ((locale?: string) => Promise<void>);
 };
 
 export type BuildTranslater<T extends TranslationBase<any>> = (

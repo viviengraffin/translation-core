@@ -1,5 +1,5 @@
-import { TranslationBase } from "@/base.ts";
-import type { Translation, TranslationObject } from "../common/types.ts";
+import { TranslationBase } from "@/base";
+import type { Translation, TranslationObject } from "@/common/types";
 
 export class TranslationString extends TranslationBase<string> {
   override manageTranslation(

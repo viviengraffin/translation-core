@@ -1,10 +1,7 @@
-import { memoize } from "@/common/memoize.ts";
+import { memoize } from "@/common/memoize";
 
 type DateTimeValue =
-  | Date
-  | Temporal.Instant
-  | Temporal.PlainDate
-  | Temporal.PlainDateTime;
+  Date | Temporal.Instant | Temporal.PlainDate | Temporal.PlainDateTime;
 
 /**
  * Provides locale-aware date and time formatting.
@@ -134,9 +131,7 @@ export class IntlDateTimeFacade {
    * does not accept {@link Temporal.PlainDate} because a date without a
    * time cannot be formatted using the date-time formatter.
    */
-  dateTime(
-    date: Exclude<DateTimeValue, Temporal.PlainDate>,
-  ): string {
+  dateTime(date: Exclude<DateTimeValue, Temporal.PlainDate>): string {
     return this.dateTimeFormatter.format(date);
   }
 }

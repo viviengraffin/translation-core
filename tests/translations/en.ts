@@ -1,4 +1,4 @@
-import type { TranslationType } from "./type.ts";
+import type { TranslationType } from "./type";
 
 export default {
   hello: {

@@ -1,4 +1,4 @@
-import type { TranslationBase } from "@/common/translationClass.ts";
+import type { TranslationBase } from "@/common/translationClass";
 import type {
   Constructor,
   EnvironmentArgument,
@@ -6,15 +6,15 @@ import type {
   TranslationObject,
   TranslationObjectByLocale,
   TranslationReturnType,
-} from "@/common/types.ts";
+} from "@/common/types";
 import {
   DEFAULT_FALLBACK_LOCALE,
   DEFAULT_LOCALE_FORMAT,
   DEFAULT_SEPARATOR,
-} from "@/common/const.ts";
-import TranslationNamespaces from "@/common/namespaces.ts";
-import type { Environment } from "@/common/environment.ts";
-import { isEnvironmentConstructor } from "@/common/utils.ts";
+} from "@/common/const";
+import TranslationNamespaces from "@/common/namespaces";
+import type { Environment } from "@/common/environment";
+import { isEnvironmentConstructor } from "@/common/utils";
 
 /**
  * Builds and configures translation class instances.
@@ -36,9 +36,7 @@ import { isEnvironmentConstructor } from "@/common/utils.ts";
  * const translator = await builder.build();
  * ```
  */
-export default class TranslationBuilder<
-  T extends TranslationBase<unknown>,
-> {
+export default class TranslationBuilder<T extends TranslationBase<unknown>> {
   protected _environment?: Environment;
   protected _translations?:
     | TranslationObjectByLocale<TranslationReturnType<T>>
@@ -48,8 +46,8 @@ export default class TranslationBuilder<
   protected _separator: string = DEFAULT_SEPARATOR;
   protected _localeFormat: LocaleFormat = DEFAULT_LOCALE_FORMAT;
   protected _onLocaleChange:
-    | ((locale?: string) => void)
-    | ((locale?: string) => Promise<void>) = () => {};
+    ((locale?: string) => void) | ((locale?: string) => Promise<void>) =
+    () => {};
 
   /**
    * Creates a translation builder for the given translation class.
@@ -221,8 +219,7 @@ export default class TranslationBuilder<
    */
   withOnLocaleChange(
     callback:
-      | ((locale?: string) => void)
-      | ((locale?: string) => Promise<void>),
+      ((locale?: string) => void) | ((locale?: string) => Promise<void>),
   ): this {
     this._onLocaleChange = callback;
     return this;

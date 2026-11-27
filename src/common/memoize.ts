@@ -2,9 +2,7 @@
 type MemoizeContext = ClassGetterDecoratorContext | ClassMethodDecoratorContext;
 
 type MemoizeArgument<Args extends unknown[] = unknown[]> =
-  | ((...args: Args) => string | symbol)
-  | string
-  | symbol;
+  ((...args: Args) => string | symbol) | string | symbol;
 
 function jsonReplacer(_key: unknown, value: unknown): unknown {
   switch (typeof value) {
@@ -93,9 +91,10 @@ export function memoize(cacheName?: MemoizeArgument) {
   ) {
     const keyMap: Map<string, string | symbol> = new Map();
 
-    const getterKey: string | symbol | undefined = context.kind === "getter"
-      ? getMemoizeKey(context.name, context.kind, cacheName, [])
-      : undefined;
+    const getterKey: string | symbol | undefined =
+      context.kind === "getter"
+        ? getMemoizeKey(context.name, context.kind, cacheName, [])
+        : undefined;
 
     return function (this: any, ...args: Args): T {
       let key: string | symbol;

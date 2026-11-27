@@ -1,13 +1,10 @@
-import {
-  DEFAULT_FALLBACK_LOCALE,
-  DEFAULT_LOCALE_FORMAT,
-} from "@/common/const.ts";
-import type Locale from "@/common/locale.ts";
+import { DEFAULT_FALLBACK_LOCALE, DEFAULT_LOCALE_FORMAT } from "@/common/const";
+import type Locale from "@/common/locale";
 import type {
   LocaleFormat,
   TranslationObject,
   TranslationObjectByLocale,
-} from "@/common/types.ts";
+} from "@/common/types";
 
 type NamespaceFunction<T> =
   | (() => TranslationObjectByLocale<T>)
@@ -117,8 +114,8 @@ export default class TranslationNamespaces<T> {
    * @returns This instance.
    */
   removeNamespaces(...namespaces: string[]): this {
-    this.selectedNamespaces = this.selectedNamespaces.filter((namespace) =>
-      !namespaces.includes(namespace)
+    this.selectedNamespaces = this.selectedNamespaces.filter(
+      (namespace) => !namespaces.includes(namespace),
     );
     return this;
   }
@@ -163,30 +160,30 @@ export default class TranslationNamespaces<T> {
         const namespaceFunction = this.namespaces[namespace];
 
         if (namespaceFunction === undefined) {
-          throw new Error(
-            `Namespace ${String(namespace)} doesn't exists.`,
-          );
+          throw new Error(`Namespace ${String(namespace)} doesn't exists.`);
         }
 
         const namespaceContent = await namespaceFunction();
 
-        return await Promise.all(locales.map(async (locale) => {
-          if (!(Object.hasOwn(namespaceContent, locale[localeFormat]))) {
-            if (locale[localeFormat] === fallbackLocale) {
-              throw new Error(
-                `The fallback locale ${fallbackLocale} is not defined in the namespace ${
-                  String(namespace)
-                }`,
-              );
+        return await Promise.all(
+          locales.map(async (locale) => {
+            if (!Object.hasOwn(namespaceContent, locale[localeFormat])) {
+              if (locale[localeFormat] === fallbackLocale) {
+                throw new Error(
+                  `The fallback locale ${fallbackLocale} is not defined in the namespace ${String(
+                    namespace,
+                  )}`,
+                );
+              }
+
+              return null;
             }
 
-            return null;
-          }
+            filteredLocales.push(locale[localeFormat]);
 
-          filteredLocales.push(locale[localeFormat]);
-
-          return await namespaceContent[locale[localeFormat]]();
-        }));
+            return await namespaceContent[locale[localeFormat]]();
+          }),
+        );
       }),
     );
 

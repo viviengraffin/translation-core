@@ -4,6 +4,6 @@
  * The locales is detected with [navigator.languages](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/languages) or [navigator.language](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/language).
  */
 
-export { Environment } from "@/environments/frontend/environment.ts";
+export { Environment } from "@/environments/frontend/environment";
 
-export * from "@/base.ts";
+export * from "@/base";

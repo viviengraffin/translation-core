@@ -1,0 +1,52 @@
+{
+  "name": "translation-core",
+  "version": "2.1.1",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "bun check",
+    "build": "zshy --project tsconfig.build.json && tsc-alias --project tsconfig.build.json",
+    "test": "bun test"
+  },
+  "zshy": {
+    "exports": {
+      ".": "./src/main.ts",
+      "./backend": "./src/environments/backend/main.ts",
+      "./frontend": "./src/environments/frontend/main.ts",
+      "./string": "./src/string/main.ts"
+    },
+    "cjs": false
+  },
+  "type": "module",
+  "devDependencies": {
+    "@std/assert": "npm:@jsr/std__assert@^1.0.19",
+    "@types/bun": "latest",
+    "tsc-alias": "^1.9.12",
+    "typescript": "^6",
+    "zshy": "^0.8.1",
+    "@std/path": "npm:@jsr/std__path@^1.1.6"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/main.cjs",
+  "module": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    },
+    "./backend": {
+      "types": "./dist/environments/backend/main.d.ts",
+      "default": "./dist/environments/backend/main.js"
+    },
+    "./frontend": {
+      "types": "./dist/environments/frontend/main.d.ts",
+      "default": "./dist/environments/frontend/main.js"
+    },
+    "./string": {
+      "types": "./dist/string/main.d.ts",
+      "default": "./dist/string/main.js"
+    }
+  }
+}

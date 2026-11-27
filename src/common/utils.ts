@@ -1,12 +1,12 @@
-import Locale from "@/common/locale.ts";
+import Locale from "@/common/locale";
 import type {
   BuildTranslater,
   Constructor,
   EnvironmentConstructor,
-} from "@/common/types.ts";
-import { ENVIRONMENT_IDENTIFIER } from "@/common/const.ts";
-import type { TranslationBase } from "@/common/translationClass.ts";
-import TranslationBuilder from "@/common/builder.ts";
+} from "@/common/types";
+import { ENVIRONMENT_IDENTIFIER } from "@/common/const";
+import type { TranslationBase } from "@/common/translationClass";
+import TranslationBuilder from "@/common/builder";
 
 /**
  * Converts an array of locale strings into {@link Locale} instances.
@@ -61,17 +61,15 @@ export function isEnvironmentConstructor(
 export function createBuilderFunction<T extends TranslationBase<any>>(
   tc: Constructor<T>,
 ): BuildTranslater<T> {
-  return async (
-    {
-      translations,
-      locale,
-      fallbackLocale,
-      separator,
-      localeFormat,
-      environment,
-      onLocaleChange,
-    },
-  ) => {
+  return async ({
+    translations,
+    locale,
+    fallbackLocale,
+    separator,
+    localeFormat,
+    environment,
+    onLocaleChange,
+  }) => {
     let builder = new TranslationBuilder(tc)
       .withTranslations(translations)
       .withEnvironment(environment);

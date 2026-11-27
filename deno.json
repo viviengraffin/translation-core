@@ -1,14 +1,7 @@
 {
-  "name": "@viviengraffin/translation-core",
-  "version": "2.1.0",
+  "name": "@viviengraffin/ip-context",
+  "version": "2.1.1",
   "license": "MIT",
-  "tasks": {
-    "test": "deno test --allow-env"
-  },
-  "imports": {
-    "@std/assert": "jsr:@std/assert@^1.0.19",
-    "@/": "./src/"
-  },
   "exports": {
     ".": "./src/main.ts",
     "./backend": "./src/environments/backend/main.ts",
@@ -17,23 +10,21 @@
   },
   "lint": {
     "rules": {
-      "exclude": [
-        "no-explicit-any",
-        "ban-ts-comment"
-      ]
+      "exclude": ["ban-ts-comment"]
     }
   },
   "publish": {
     "include": [
-      "src/",
+      "src",
+      "package.json",
+      "tsconfig.json",
       "deno.json",
       "LICENSE",
       "README.md"
     ]
   },
-  "fmt": {
-    "exclude": [
-      "README.md"
-    ]
+  "preferPackageJson": true,
+  "imports": {
+    "@/": "./src/"
   }
 }

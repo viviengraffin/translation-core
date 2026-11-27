@@ -1,4 +1,4 @@
-import type { TranslationObject } from "@/base.ts";
+import type { TranslationObject } from "@/base";
 
 export default {
   hello: {

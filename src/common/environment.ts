@@ -1,16 +1,16 @@
 // deno-lint-ignore-file ban-types
-import type Locale from "@/common/locale.ts";
+import type Locale from "@/common/locale";
 import type {
   LocaleFormat,
   TranslationContainer,
   TranslationObject,
-} from "@/common/types.ts";
+} from "@/common/types";
 import {
   DEFAULT_FALLBACK_LOCALE,
   DEFAULT_LOCALE_FORMAT,
   ENVIRONMENT_IDENTIFIER,
-} from "@/common/const.ts";
-import TranslationNamespaces from "@/common/namespaces.ts";
+} from "@/common/const";
+import TranslationNamespaces from "@/common/namespaces";
 
 type WithLocales<T extends object = {}> = T & {
   locale?: string;
@@ -35,14 +35,14 @@ export abstract class Environment {
    */
   abstract getLocales({ locale, fallbackLocale }: WithLocales): Locale[];
 
-  async load<T>(
-    {
-      locale,
-      fallbackLocale = DEFAULT_FALLBACK_LOCALE,
-      translations,
-      localeFormat = DEFAULT_LOCALE_FORMAT,
-    }: WithTranslations<T, WithLocales>,
-  ): Promise<[string[], TranslationObject<T>[]]> {
+  async load<T>({
+    locale,
+    fallbackLocale = DEFAULT_FALLBACK_LOCALE,
+    translations,
+    localeFormat = DEFAULT_LOCALE_FORMAT,
+  }: WithTranslations<T, WithLocales>): Promise<
+    [string[], TranslationObject<T>[]]
+  > {
     const locales = this.getLocales({ locale, fallbackLocale });
     return await this.resolve({
       locales,
@@ -52,23 +52,17 @@ export abstract class Environment {
     });
   }
 
-  async resolve<T>(
-    {
-      localeFormat = DEFAULT_LOCALE_FORMAT,
-      translations,
-      locales,
-      fallbackLocale,
-    }: WithTranslations<
-      T,
-      { locales: Locale[]; fallbackLocale: string }
-    >,
-  ): Promise<[string[], TranslationObject<T>[]]> {
+  async resolve<T>({
+    localeFormat = DEFAULT_LOCALE_FORMAT,
+    translations,
+    locales,
+    fallbackLocale,
+  }: WithTranslations<
+    T,
+    { locales: Locale[]; fallbackLocale: string }
+  >): Promise<[string[], TranslationObject<T>[]]> {
     if (translations instanceof TranslationNamespaces) {
-      return await translations.resolve(
-        locales,
-        fallbackLocale,
-        localeFormat,
-      );
+      return await translations.resolve(locales, fallbackLocale, localeFormat);
     }
 
     const filteredLocales = locales.filter((locale) => {
@@ -86,8 +80,8 @@ export abstract class Environment {
     });
 
     const loadedLocales = await Promise.all(
-      filteredLocales.map(async (locale) =>
-        await translations[locale[localeFormat]]()
+      filteredLocales.map(
+        async (locale) => await translations[locale[localeFormat]](),
       ),
     );
 

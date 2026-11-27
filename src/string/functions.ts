@@ -1,6 +1,6 @@
-import { TranslationString } from "@/string/class.ts";
-import { createBuilderFunction } from "@/common/utils.ts";
-import type { BuildTranslater } from "@/common/types.ts";
+import { TranslationString } from "@/string/class";
+import { createBuilderFunction } from "@/common/utils";
+import type { BuildTranslater } from "@/common/types";
 
 /**
  * Build a TranslationString Instance.
@@ -18,7 +18,5 @@ export const buildTranslater: BuildTranslater<TranslationString> =
  * @returns Securized HTML
  */
 export function secure(html: string): string {
-  return html
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+  return html.replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }

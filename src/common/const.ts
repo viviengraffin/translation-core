@@ -1,5 +1,5 @@
 // deno-lint-ignore-file no-unused-vars
-import type { LocaleFormat } from "@/common/types.ts";
+import type { LocaleFormat } from "@/common/types";
 
 /**
  * Default locale used when no fallback locale is explicitly provided.

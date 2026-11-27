@@ -1,9 +1,8 @@
-import { buildTranslater } from "@viviengraffin/translation-core/string";
-import { Environment } from "@viviengraffin/translation-core/backend";
-import translations from "./translations/main.ts";
+import { buildTranslater } from "@/string/main";
+import { Environment } from "@/environments/backend/main";
+import translations from "./translations/main";
 import { assert, assertThrows } from "@std/assert";
-
-const { test } = Deno;
+import { test } from "bun:test";
 
 const translater = await buildTranslater({
   environment: Environment,
