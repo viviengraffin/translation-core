@@ -7,6 +7,10 @@
     "build": "zshy --project tsconfig.build.json && tsc-alias --project tsconfig.build.json",
     "test": "bun test"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viviengraffin/translation-core"
+  },
   "zshy": {
     "exports": {
       ".": "./src/main.ts",
