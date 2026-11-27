@@ -1,6 +1,6 @@
 {
   "name": "@viviengraffin/ip-context",
-  "version": "2.1.1-1",
+  "version": "2.1.1",
   "license": "MIT",
   "exports": {
     ".": "./src/main.ts",
