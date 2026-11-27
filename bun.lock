@@ -4,11 +4,9 @@
   "workspaces": {
     "": {
       "name": "translation-core",
-      "dependencies": {
-        "@std/path": "npm:@jsr/std__path@^1.1.6",
-      },
       "devDependencies": {
         "@std/assert": "npm:@jsr/std__assert@^1.0.19",
+        "@std/path": "npm:@jsr/std__path@^1.1.6",
         "@types/bun": "latest",
         "tsc-alias": "^1.9.12",
         "typescript": "^6",
