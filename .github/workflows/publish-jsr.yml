@@ -27,7 +27,7 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
-      
+
       - name: Install dependancies
         run: bun install
 
@@ -36,7 +36,7 @@ jobs:
 
       - name: Build ESM Files
         run: bun run build
-      
+
       - name: Stage on npm
         run: |
           VERSION=$(node -p "require('./package.json').version")

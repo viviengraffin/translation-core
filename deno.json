@@ -19,12 +19,7 @@
     }
   },
   "publish": {
-    "include": [
-      "src",
-      "deno.json",
-      "LICENSE",
-      "README.md"
-    ]
+    "include": ["src", "deno.json", "LICENSE", "README.md"]
   },
   "preferPackageJson": true,
   "imports": {
