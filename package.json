@@ -1,6 +1,6 @@
 {
   "name": "translation-core",
-  "version": "2.1.1",
+  "version": "2.1.1-1",
   "license": "MIT",
   "scripts": {
     "typecheck": "bun check",
@@ -26,7 +26,10 @@
     "@std/path": "npm:@jsr/std__path@^1.1.6"
   },
   "files": [
-    "dist"
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/main.cjs",
   "module": "./dist/main.js",
